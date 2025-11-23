@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}รายวิชา{% endblock %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-2">รายวิชาทั้งหมด</h2>
+
+<div class="bg-white rounded shadow p-2">
+    <table class="w-full">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="p-2 text-left">รหัสวิชา</th>
+                <th class="p-2 text-left">ชื่อวิชา</th>
+                <th class="p-2 text-left">หน่วยกิต</th>
+                <th class="p-2 text-left">คำอธิบาย</th>
+                <th class="p-2 text-left">นักศึกษาที่ลงทะเบียน</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr class="border-t">
+                <td class="p-2">{{ course.course_code }}</td>
+                <td class="p-2">{{ course.course_name }}</td>
+                <td class="p-2">{{ course.credits }}</td>
+                <td class="p-2">{{ course.description }}</td>
+                <td class="p-2">{{ course.enrolled_count }} คน</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

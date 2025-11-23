@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}แก้ไขข้อมูลนักศึกษา{% endblock %}
+
+{% block content %}
+<div class="mb-2">
+    <a href="{{ url_for('student_detail', student_id=student.student_id) }}" class="text-blue-600 hover:underline">&larr; กลับไปรายละเอียดนักศึกษา</a>
+</div>
+
+<div class="bg-white rounded shadow p-2 max-w-2xl">
+    <h2 class="text-2xl font-bold mb-2">แก้ไขข้อมูลนักศึกษา</h2>
+
+    <form method="POST">
+        <div class="mb-2">
+            <label class="block font-bold mb-1">รหัสนักศึกษา</label>
+            <input type="text" value="{{ student.student_code }}" disabled class="w-full border p-1 rounded bg-gray-100">
+        </div>
+
+        <div class="mb-2">
+            <label class="block font-bold mb-1">ชื่อ</label>
+            <input type="text" name="first_name" value="{{ student.first_name }}" required class="w-full border p-1 rounded">
+        </div>
+
+        <div class="mb-2">
+            <label class="block font-bold mb-1">นามสกุล</label>
+            <input type="text" name="last_name" value="{{ student.last_name }}" required class="w-full border p-1 rounded">
+        </div>
+
+        <div class="mb-2">
+            <label class="block font-bold mb-1">อีเมล</label>
+            <input type="email" name="email" value="{{ student.email }}" required class="w-full border p-1 rounded">
+        </div>
+
+        <div class="mb-2">
+            <label class="block font-bold mb-1">เบอร์โทร</label>
+            <input type="text" name="phone" value="{{ student.phone }}" class="w-full border p-1 rounded">
+        </div>
+
+        <div class="flex gap-2">
+            <button type="submit" class="bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700">บันทึก</button>
+            <a href="{{ url_for('student_detail', student_id=student.student_id) }}" class="bg-gray-400 text-white px-2 py-1 rounded hover:bg-gray-500">ยกเลิก</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

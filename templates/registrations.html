@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}การลงทะเบียน{% endblock %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-2">การลงทะเบียนทั้งหมด</h2>
+
+<div class="bg-white rounded shadow p-2">
+    <table class="w-full">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="p-2 text-left">รหัสนักศึกษา</th>
+                <th class="p-2 text-left">ชื่อ-นามสกุล</th>
+                <th class="p-2 text-left">รหัสวิชา</th>
+                <th class="p-2 text-left">ชื่อวิชา</th>
+                <th class="p-2 text-left">หน่วยกิต</th>
+                <th class="p-2 text-left">ภาคเรียน</th>
+                <th class="p-2 text-left">ปี</th>
+                <th class="p-2 text-left">เกรด</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reg in registrations %}
+            <tr class="border-t">
+                <td class="p-2">{{ reg.student_code }}</td>
+                <td class="p-2">{{ reg.first_name }} {{ reg.last_name }}</td>
+                <td class="p-2">{{ reg.course_code }}</td>
+                <td class="p-2">{{ reg.course_name }}</td>
+                <td class="p-2">{{ reg.credits }}</td>
+                <td class="p-2">{{ reg.semester }}</td>
+                <td class="p-2">{{ reg.year }}</td>
+                <td class="p-2">{{ reg.grade if reg.grade else '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

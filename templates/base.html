@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ระบบลงทะเบียนนักศึกษา{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-blue-600 text-white p-2">
+        <div class="container mx-auto">
+            <div class="flex items-center justify-between">
+                <h1 class="text-xl font-bold">ระบบลงทะเบียนนักศึกษา</h1>
+                <div class="space-x-2">
+                    <a href="{{ url_for('index') }}" class="hover:underline">หน้าแรก</a>
+                    <a href="{{ url_for('students_list') }}" class="hover:underline">นักศึกษา</a>
+                    <a href="{{ url_for('courses_list') }}" class="hover:underline">วิชา</a>
+                    <a href="{{ url_for('registrations_list') }}" class="hover:underline">การลงทะเบียน</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto mt-2 p-2">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="p-2 mb-2 rounded {% if category == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

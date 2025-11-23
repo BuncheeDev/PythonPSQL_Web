@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}รายละเอียดนักศึกษา - {{ student.first_name }} {{ student.last_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-2">
+    <a href="{{ url_for('students_list') }}" class="text-blue-600 hover:underline">&larr; กลับไปรายชื่อนักศึกษา</a>
+</div>
+
+<div class="bg-white rounded shadow p-2 mb-2">
+    <div class="flex justify-between items-center mb-2">
+        <h2 class="text-2xl font-bold">ข้อมูลนักศึกษา</h2>
+        <a href="{{ url_for('edit_student', student_id=student.student_id) }}" class="bg-yellow-600 text-white px-2 py-1 rounded hover:bg-yellow-700">แก้ไขข้อมูล</a>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+        <div><strong>รหัสนักศึกษา:</strong> {{ student.student_code }}</div>
+        <div><strong>อีเมล:</strong> {{ student.email }}</div>
+        <div><strong>ชื่อ:</strong> {{ student.first_name }}</div>
+        <div><strong>เบอร์โทร:</strong> {{ student.phone }}</div>
+        <div><strong>นามสกุล:</strong> {{ student.last_name }}</div>
+    </div>
+</div>
+
+<div class="bg-white rounded shadow p-2">
+    <div class="flex justify-between items-center mb-2">
+        <h3 class="text-xl font-bold">รายวิชาที่ลงทะเบียน</h3>
+        <a href="{{ url_for('add_registration', student_id=student.student_id) }}" class="bg-green-600 text-white px-2 py-1 rounded hover:bg-green-700">ลงทะเบียนวิชาใหม่</a>
+    </div>
+
+    {% if registrations %}
+    <table class="w-full">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="p-2 text-left">รหัสวิชา</th>
+                <th class="p-2 text-left">ชื่อวิชา</th>
+                <th class="p-2 text-left">หน่วยกิต</th>
+                <th class="p-2 text-left">ภาคเรียน</th>
+                <th class="p-2 text-left">ปี</th>
+                <th class="p-2 text-left">เกรด</th>
+                <th class="p-2 text-left">การจัดการ</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reg in registrations %}
+            <tr class="border-t">
+                <td class="p-2">{{ reg.course_code }}</td>
+                <td class="p-2">{{ reg.course_name }}</td>
+                <td class="p-2">{{ reg.credits }}</td>
+                <td class="p-2">{{ reg.semester }}</td>
+                <td class="p-2">{{ reg.year }}</td>
+                <td class="p-2">{{ reg.grade if reg.grade else '-' }}</td>
+                <td class="p-2">
+                    <form method="POST" action="{{ url_for('delete_registration', registration_id=reg.registration_id) }}" class="inline" onsubmit="return confirm('คุณแน่ใจหรือไม่ที่จะยกเลิกการลงทะเบียนวิชานี้?')">
+                        <button type="submit" class="text-red-600 hover:underline">ยกเลิก</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-gray-500">ยังไม่มีการลงทะเบียนวิชา</p>
+    {% endif %}
+</div>
+{% endblock %}
